@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  fruit-price:
+    build:
+      context: ./excel-importer
+    container_name: fruit-price
+    ports:
+      - "8000:8000"
+
+  fruit-total:
+    build:
+      context: ./fruit-total-service
+    container_name: fruit-total
+    ports:
+      - "8100:8100"
+    depends_on:
+      - fruit-price

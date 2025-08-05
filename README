@@ -1,0 +1,33 @@
+for docker:
+
+to run:
+docker-compose up --build
+
+** if changes are made to the code, the JAR files must be remade since docker uses cached data:
+
+-in each microservice:
+mvnw.cmd clean package -DskipTests
+
+run:
+
+docker-compose down + build again!
+
+=======================================================
+to build:
+make docker-compose.yml
+
+need a Dockerfile in each microservice
+
+
+to test (example):
+
+curl http://localhost:8000/fruit-month-price/fruit/banana/month/july
+
+curl http://localhost:8100/fruit-total-price/fruit/banana/month/july/quantity/10
+
+
+To run (if no docker), the microservices need to be run individually.
+
+mvnw.cmd spring-boot:run
+
+
